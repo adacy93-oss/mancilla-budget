@@ -213,7 +213,9 @@ function disabilityPayOn(d){
    going out before the benefit started. DIS_TO_DEBT is the slice of the $1,700
    that goes to debt rather than to bills — $700, the amount that clears the
    plan inside twelve months. The other $1,000 stays in checking. */
-var EXTRA_BASE=865, DIS_TO_DEBT=700;
+/* 4 Dec 2026 correction: the 7th check is salary + demo only (~$4,600 net); commission
+   comes on the 22nd (~$5,550 net on Oct commission). Extra set so a normal month leaves ~$17. */
+var EXTRA_BASE=15, DIS_TO_DEBT=700;
 
 /* Post-9/11 GI Bill housing allowance for the Fall 2026 semester at SLCC.
    $2,000 paid on the 1st, one month behind: Oct, Nov and Dec 2026 only.
@@ -355,7 +357,7 @@ var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){
 
 var FLOW=[[1,"RENT",-2750],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
-[4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",5549.85],
+[4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",4600],
 [7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
 [13,"ENBRIDGE",-11.09],[15,"CAP ONE SAVOR",-25],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[15,"DELTA GOLD",-40],
 [16,"VERIZON",-67.69],[16,"AFFIRM AMZN 6",-116.41],[17,"CONCORA CARD FEES",-10],[17,"KLARNA",-213.34],
@@ -1826,7 +1828,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T13:55";
+var BUILD="2026-12-04T14:10";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
