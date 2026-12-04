@@ -6,72 +6,74 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mancilla Budget">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#262624">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>Mancilla Budget</title>
 <style>
 :root{
-  --bg:#000000; --panel:#111111; --panel2:#1A1A1A; --line:rgba(255,255,255,.09);
-  --line2:rgba(255,255,255,.18);
-  --tx:#F4F4F4; --mut:#A6A6A6; --dim:#6E6E6E;
-  --violet:#3E6AE1; --cyan:#FFFFFF; --green:#22C55E; --red:#E31937; --amber:#F59E0B; --blue:#3E6AE1;
+  /* Claude-style theme (Dec 2026): warm charcoal, ivory text, clay accent, serif headlines. */
+  --bg:#262624; --panel:#30302E; --panel2:#3A3936; --line:rgba(250,249,245,.08);
+  --line2:rgba(250,249,245,.16);
+  --tx:#FAF9F5; --mut:#C2C0B6; --dim:#8E8B82;
+  --violet:#D97757; --cyan:#FAF9F5; --green:#7EC48A; --red:#E5534B; --amber:#E9B44C; --blue:#6A9BCC;
   --sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Helvetica,sans-serif;
-  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+  --serif:ui-serif,'New York','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --mono:var(--sans);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg)}
 body{color:var(--tx);font-family:var(--sans);-webkit-text-size-adjust:100%;
   padding-bottom:calc(40px + env(safe-area-inset-bottom));overflow-x:hidden}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.num{font-family:var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 @keyframes draw{to{stroke-dashoffset:0}}
 .draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.8s cubic-bezier(.4,0,.2,1) forwards}
-.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.02em;color:var(--mut);font-weight:500}
 .shell{display:flex;min-height:100vh}
 
 /* sidebar */
 aside{width:212px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);
   padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px}
-.mark{width:30px;height:30px;border-radius:4px;background:#fff;
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#000000;flex-shrink:0}
-.brand b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.mark{width:30px;height:30px;border-radius:9px;background:#D97757;
+  display:flex;align-items:center;justify-content:center;font:500 17px var(--serif);color:#FAF9F5;flex-shrink:0}
+.brand b{font:500 18px var(--serif);letter-spacing:-.01em}
 .brand span{display:block;font-size:10px;color:var(--dim);font-weight:500}
 aside button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;
-  color:var(--mut);font:600 13px var(--sans);padding:10px 12px;border-radius:6px;cursor:pointer;
+  color:var(--mut);font:600 13px var(--sans);padding:10px 12px;border-radius:10px;cursor:pointer;
   margin-bottom:2px;text-align:left;transition:background .15s,color .15s}
 aside button:hover{background:var(--panel2);color:var(--tx)}
-aside button[data-on="true"]{background:rgba(255,255,255,.08);
-  color:#fff}
+aside button[data-on="true"]{background:var(--panel2);
+  color:var(--tx)}
 aside button[data-on="true"] .dot{background:var(--violet)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex-shrink:0}
-.sidefoot{margin-top:18px;padding:14px 12px;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
+.sidefoot{margin-top:18px;padding:14px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
 
 main{flex:1;min-width:0;padding:26px 26px 60px}
 .mtabs{display:none}
 
-.hero{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .pad{padding:18px}
 .grid{display:grid;gap:16px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:15px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 .chip{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
   font-size:13px;margin-bottom:9px}
-.big{font-size:31px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.big{font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1.08}
 .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px}
 input,textarea{background:var(--panel2);border:1px solid var(--line2);color:var(--tx);
-  padding:9px 11px;border-radius:6px;font-size:16px;font-family:var(--mono);text-align:right;width:112px}
+  padding:9px 11px;border-radius:10px;font-size:16px;font-family:var(--sans);font-variant-numeric:tabular-nums;text-align:right;width:112px}
 input::placeholder{color:var(--dim)}
 input:focus,button:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
-.btn{background:var(--violet);color:#fff;border:0;padding:12px 18px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em;
-  font:700 12px var(--sans);cursor:pointer}
+.btn{background:var(--violet);color:#FAF9F5;border:0;padding:11px 18px;border-radius:10px;
+  font:600 13.5px var(--sans);cursor:pointer}
 .btn:hover{filter:brightness(1.12)}
-.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2);padding:7px 12px;font-size:11px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2);padding:7px 12px;font-size:12px}
 .btn.ghost:hover{color:var(--tx)}
 table{width:100%;border-collapse:collapse}
-th{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;
+th{font-size:11px;letter-spacing:.01em;color:var(--dim);font-weight:500;
   padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;background:var(--panel2)}
 th:first-child{text-align:left}
 td{padding:11px 13px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:right}
@@ -80,12 +82,12 @@ tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 svg{width:100%;display:block}
 .note{font-size:11.5px;color:var(--mut);line-height:1.6}
-details.fold{background:var(--panel);border:1px solid var(--line);border-radius:6px}
-details.fold>summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;color:var(--tx)}
+details.fold{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+details.fold>summary{list-style:none;cursor:pointer;padding:16px 18px;font:500 16px var(--serif);display:flex;justify-content:space-between;align-items:center;color:var(--tx)}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::after{content:"+";font-family:var(--mono);color:var(--dim);font-size:16px}
 details.fold[open]>summary::after{content:"\2212"}
-details.fold>summary small{font-weight:400;color:var(--dim);font-size:11px;margin-left:8px}
+details.fold>summary small{font:400 11.5px var(--sans);color:var(--dim);margin-left:8px}
 details.fold>.body{padding:0 10px 10px}
 details.fold>.body>.grid{gap:12px}
 .mini{height:5px;border-radius:99px;background:var(--panel2);overflow:hidden}
@@ -93,21 +95,21 @@ details.fold>.body>.grid{gap:12px}
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
   transform:translateX(-50%) translateY(calc(100% + 60px));opacity:0;visibility:hidden;pointer-events:none;
   background:var(--panel2);border:1px solid var(--line2);color:var(--tx);padding:12px 18px;
-  border-radius:6px;font-size:13px;transition:transform .25s,opacity .25s,visibility 0s linear .25s;z-index:60;max-width:88vw;text-align:center}
+  border-radius:12px;font-size:13px;transition:transform .25s,opacity .25s,visibility 0s linear .25s;z-index:60;max-width:88vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible;transition:transform .25s,opacity .25s,visibility 0s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:860px){
   aside{display:none}
   main{padding:16px 14px 60px}
-  .mtabs{display:block;position:sticky;top:0;z-index:20;background:rgba(10,11,18,.93);
+  .mtabs{display:block;position:sticky;top:0;z-index:20;background:rgba(38,38,36,.92);
     backdrop-filter:blur(14px);margin:-16px -14px 14px;padding:12px 14px 0;
     padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
   .mtabs .row{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
   .mtabs .row::-webkit-scrollbar{display:none}
   .mtabs button{background:var(--panel);border:1px solid var(--line);color:var(--mut);
-    font:700 11.5px var(--sans);padding:8px 14px;border-radius:99px;white-space:nowrap;cursor:pointer}
-  .mtabs button[data-on="true"]{background:#fff;border-color:#fff;color:#000}
-  .big{font-size:27px}
+    font:500 13px var(--sans);padding:8px 15px;border-radius:99px;white-space:nowrap;cursor:pointer}
+  .mtabs button[data-on="true"]{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+  .big{font-size:30px}
 }
 </style>
 </head>
@@ -127,14 +129,15 @@ details.fold>.body>.grid{gap:12px}
   </div>
 </aside>
 <main>
-  <div class="mtabs"><div style="font-size:15px;font-weight:800;letter-spacing:-.01em;padding:0 2px 8px">Hello Adacy</div><div class="row" id="mnav"></div></div>
+  <div class="mtabs"><div style="font:500 22px var(--serif);letter-spacing:-.01em;padding:0 2px 10px">Hello Adacy</div><div class="row" id="mnav"></div></div>
   <div id="view"></div>
 </main>
 </div>
 <div id="toast"></div>
 <script>
 "use strict";
-var START_TOTAL=52253+17876+5156, CAR_TOTAL=75500;
+/* Dec 2026: + new debt that showed up (Amex Gold, Delta, Intermountain, two Amazon Affirm plans) so it never counts as progress. */
+var START_TOTAL=52253+17876+5156+3069+150+4322+915+329, CAR_TOTAL=75500;
 /* Everyday spending is a flat $30 a day — groceries, gas, anything unplanned.
    Each day after today reserves exactly $30, no more, no less. Whatever you
    do not spend today is not spread onto tomorrow: it simply stays in the
@@ -167,7 +170,7 @@ var BASELINE=[["AUG 2026",48923],["SEP 2026",46828],["OCT 2026",44704],["NOV 202
    month, but never lands ON a day the banks are shut: when the 1st is a weekend
    or a federal holiday it arrives on the last banking day BEFORE it, never
    after. That means some months are paid at the end of the month before. */
-var DISABILITY=1700, DIS_START=new Date(2026,9,1);
+var DISABILITY=1728.02, DIS_START=new Date(2026,9,1);
 
 function nthDow(y,m,dow,n){var d=new Date(y,m,1);
   d.setDate(1+((dow-d.getDay())+7)%7+(n-1)*7);return d;}
@@ -210,7 +213,7 @@ function disabilityPayOn(d){
    going out before the benefit started. DIS_TO_DEBT is the slice of the $1,700
    that goes to debt rather than to bills — $700, the amount that clears the
    plan inside twelve months. The other $1,000 stays in checking. */
-var EXTRA_BASE=515, DIS_TO_DEBT=700;
+var EXTRA_BASE=615, DIS_TO_DEBT=700;
 
 /* Post-9/11 GI Bill housing allowance for the Fall 2026 semester at SLCC.
    $2,000 paid on the 1st, one month behind: Oct, Nov and Dec 2026 only.
@@ -220,7 +223,7 @@ var EXTRA_BASE=515, DIS_TO_DEBT=700;
    day, the later of the two, so the forecast never counts it early.
    October: $1,000 stays in checking as a cushion against overdrafts, $1,000
    goes to debt. November and December: all $2,000 to debt. */
-var GI_BILL=[[2026,9,2000,1000],[2026,10,2000,2000],[2026,11,2000,2000]];
+var GI_BILL=[[2026,9,2000,1000],[2026,10,2000,2000],[2026,11,2130,2000]];
 function giFor(d){for(var i=0;i<GI_BILL.length;i++){var g=GI_BILL[i];
   if(d.getFullYear()===g[0]&&d.getMonth()===g[1])return {amt:g[2],debt:g[3]};}
   return null;}
@@ -230,8 +233,14 @@ function giDay(y,m){var d=new Date(y,m,1),g=0;
 function giPayOn(d){var g=giFor(d);if(!g)return 0;
   var p=giDay(d.getFullYear(),d.getMonth());
   return p.getDate()===d.getDate()?g.amt:0;}
+/* Dec 2026 refresh: income $11,099.70 payroll + $1,728.02 disability now
+   covers every bill, every minimum, both cars and $30 a day with about $1,315
+   left - so that is the extra. January 2027 also gets the $999 the Cybertruck
+   does not take until its first payment on 18 Feb 2027. */
+var CAR_GAP=[[2027,0,999]];
+function carGapFor(d){var t=0;CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])t+=c[2];});return t;}
 function plannedExtra(d){var g=giFor(d);
-  return EXTRA_BASE+(d>=DIS_START?DIS_TO_DEBT:0)+(g?g.debt:0);}
+  return EXTRA_BASE+(d>=DIS_START?DIS_TO_DEBT:0)+(g?g.debt:0)+carGapFor(d);}
 /* The extra only ever sends what is left once every bill is covered. If the
    Chase balance you type means checking would dip under EXTRA_FLOOR before the
    next extra payment, that month's extra is cut by just enough to stay above
@@ -275,6 +284,7 @@ function nextExtra(){
   var parts=[money(EXTRA_BASE)+" base"];
   if(d>=DIS_START)parts.push(money(DIS_TO_DEBT)+" disability");
   if(g&&g.debt)parts.push(money(g.debt)+" GI Bill");
+  if(carGapFor(d))parts.push(money(carGapFor(d))+" before the Cybertruck starts");
   var hb=heldBack(d);if(hb>0.5)parts.push("\u2212 "+money(hb)+" held back for bills");
   var split=P?P.extras.slice().sort(function(a,b){return b[1]-a[1];}):[];
   var before=P?P.start:{};
@@ -287,30 +297,39 @@ function thisMonthKey(){var d=new Date();return MONLBL[d.getMonth()]+" "+d.getFu
    Limits come from the Sep 2026 TransUnion report. A limit of 0 means an
    instalment loan or plan — it has no utilisation. */
 var SEED=[
- ["BRIGHTWAY",1188,35.99,144,2,"CARD",1650],["SEEN",950,35.99,55,15,"CARD",1000],
- ["CHARIZARD",0,35.98,144,25,"BNPL",0],["AFFIRM VIRTUAL",5294,35.98,562,5,"BNPL",0],
- ["AFFIRM AMZN 5",609,34.00,72,1,"BNPL",0],["UPSTART 2",11629,32.32,425,28,"LOAN",0],
- ["UPSTART 1",7716,30.21,320,4,"LOAN",0],["PAYPAL",1700,29.99,32,22,"CARD",2000],
- ["AMEX ADACY",0,29.99,40,9,"CARD",1000],["AFFIRM AMZN 1",0,29.99,43,22,"BNPL",0],
+ /* Balances as of Fri 4 Dec 2026 (typed by Adacy). */
+ ["BRIGHTWAY",1158.05,35.99,51.30,2,"CARD",1650],["SEEN",885.83,35.99,55,15,"CARD",1000],
+ ["CHARIZARD",0,35.98,144,25,"BNPL",0],["AFFIRM VIRTUAL",4428.24,35.98,561.60,5,"BNPL",0],
+ ["AFFIRM AMZN 5",320.48,34.00,71.90,2,"BNPL",0],["UPSTART 2",11361.23,32.32,422.39,28,"LOAN",0],
+ ["UPSTART 1",7204.18,30.21,318.31,4,"LOAN",0],["PAYPAL",1886.25,29.99,64,22,"CARD",2000],
+ ["AMEX ADACY",673.45,29.99,40,9,"CARD",1000],["AFFIRM AMZN 1",0,29.99,43,22,"BNPL",0],
  ["AFFIRM AMZN 4",0,29.99,54,1,"BNPL",0],["AFFIRM AMZN 3",0,29.98,51,27,"BNPL",0],
- ["CAP ONE VENTURE",325,29.00,25,1,"CARD",500],["SPARROW",815,28.99,42,7,"CARD",900],
- ["CAP ONE SAVOR",375,28.74,40,15,"CARD",500],["APPLE CARD",0,27.74,20,30,"CARD",500],
- ["CHASE",0,27.74,375,17,"CARD",7200],["CREDIT ONE",0,27.74,86,15,"CARD",1750],
- ["USAA",920,27.40,45,12,"CARD",1000],["CITI COSTCO",3905,26.74,120,20,"CARD",4000],
- ["AFFIRM AMZN 2",484,24.71,109,23,"BNPL",0],["UPSTART 3",2676,0.0,243,22,"LOAN",0],
- ["BEST BUY",997,31.99,40,8,"CARD",1150],["KLARNA",1338,34.99,213,17,"BNPL",0],
- ["UPGRADE",2314,26.00,170,21,"LOAN",0],
- /* Tax debt. IRS: $17,876.24 owed for tax year 2025 as of 15 Sep 2026, $530 a
-    month on an installment agreement, due the 21st (same day as Utah). APR 10 = the IRS
-    underpayment rate (~7%) plus the 0.25%/month failure-to-pay penalty that
-    keeps running during a plan. Utah: 12-month plan of $752 from 21 Apr 2026,
-    balance $5,156.13 per Utah on 14 Sep 2026, about seven payments left; interest is
-    built into the plan, so APR 0. */
- ["IRS 2025",17876,10.0,530,21,"LOAN",0],["UTAH TAX PLAN",5156,0.0,752,21,"LOAN",0],
- /* Cybertruck: bought Nov 2026 in Jennifer's name, replaced the Ally Tesla (sold, Ally loan paid off).
-    $68,000 financed, first payment 18 Feb 2027. 5.9% APR, 84 months, ~$999 a month (confirm on the contract). */
- ["CYBERTRUCK",68000,5.9,999,18,"AUTO",0],["TOYOTA FINANCIAL",39038,8.01,769,29,"AUTO",0]];
+ ["CAP ONE VENTURE",243.13,29.00,25,1,"CARD",500],["SPARROW",773.43,28.99,39,7,"CARD",900],
+ ["CAP ONE SAVOR",329.84,28.74,25,15,"CARD",500],["APPLE CARD",336.12,27.74,100,30,"CARD",500],
+ ["CHASE",5906,27.74,416.56,17,"CARD",7200],["CREDIT ONE",1658.92,27.74,86,15,"CARD",1750],
+ ["USAA",160.38,27.40,25,12,"CARD",1000],["CITI COSTCO",3901.86,26.74,128.49,20,"CARD",4000],
+ ["AFFIRM AMZN 2",0,24.71,49,2,"BNPL",0],["UPSTART 3",1946.44,0.0,243.30,21,"LOAN",0],
+ ["BEST BUY",841.49,31.99,100,17,"CARD",1150],["KLARNA",640.04,0.0,213.34,17,"BNPL",0],
+ ["UPGRADE",1926.36,26.00,169.20,21,"LOAN",0],
+ /* New in Nov-Dec 2026. Amex Gold and Delta: APR assumed 29.99 (not given); no
+    preset limit known, so they sit after the limited cards in the payoff order.
+    Amazon Affirm plans opened Nov 2026: 12-month (1 of 12) and 6-month (1 of 6);
+    which draft belongs to which is a best guess. Intermountain is a 0% plan
+    whose $266.21 is charged to the Chase Sapphire card, not to checking. */
+ ["AMEX GOLD",3069.10,29.99,89.72,6,"CARD",0],["DELTA GOLD",150,29.99,40,15,"CARD",0],
+ ["AFFIRM AMZN 6",915.21,30.00,116.41,16,"BNPL",0],["AFFIRM AMZN 7",329.36,30.00,108.41,24,"BNPL",0],
+ ["INTERMOUNTAIN",4321.60,0.0,266.21,21,"LOAN",0],
+ /* Tax debt. IRS 2025: $530 a month, paid Sep 11, Oct 8, Nov 9 - due the 9th.
+    APR 10 = IRS interest plus the failure-to-pay penalty (estimate). Utah: 12-month
+    plan, $752 on the 21st (next banking day on a weekend), ends Mar 2027. */
+ ["IRS 2025",16544.60,10.0,530,9,"LOAN",0],["UTAH TAX PLAN",2962.86,0.0,752,21,"LOAN",0],
+ /* Cybertruck: Jennifer's name, household cash. $68,000 at 5.9%/84 mo, $999 from 18 Feb 2027.
+    Toyota: $769 scheduled, $780 actually drafts on the 21st. Ally paid off Nov 2026 - removed. */
+ ["CYBERTRUCK",68000,5.9,999,18,"AUTO",0],["TOYOTA FINANCIAL",37290.83,8.01,780,21,"AUTO",0]];
 
+/* Payments that are charged to a card instead of leaving checking. The plan's
+   payment moves the balance onto that card each month. */
+var CHARGED_TO={"INTERMOUNTAIN":"CHASE"};
 /* Open cards with nothing on them. They never draft and they are not debt,
    but their limits are most of your available credit, so they belong in the
    utilisation maths — and they must stay open. */
@@ -323,18 +342,20 @@ var ISACCT={};SEED.forEach(function(s){ISACCT[s[0]]=1;});
 /* Total contractual minimums, including accounts already paid off. When one
    dies its minimum is not saved — it rolls onto the next target. That is the
    whole engine, so the number stays constant on purpose. */
-var BASE_MIN=SEED.filter(function(s){return !NOPLAN[s[0]];}).reduce(function(a,s){return a+s[3];},0);
+var BASE_MIN=SEED.filter(function(s){return !NOPLAN[s[0]]&&!CHARGED_TO[s[0]];}).reduce(function(a,s){return a+s[3];},0);
 var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){return a+s[3];},0);
 
-var FLOW=[[1,"RENT",-3000],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],[1,"AFFIRM AMZN 5",-72],
-[4,"UPSTART 1",-320],[2,"BRIGHTWAY",-144],[5,"AFFIRM VIRTUAL",-562],[7,"PAYCHECK 1",4773],
-[7,"SPARROW",-42],[8,"BEST BUY",-40],[9,"AMEX ADACY",-40],[12,"USAA",-45],[12,"UTILITIES",-375],
-[17,"KLARNA",-213],[18,"CYBERTRUCK",-999],[21,"UPGRADE",-170],
-[15,"CAP ONE SAVOR",-40],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[17,"CHASE",-375],
-[20,"CITI COSTCO",-120],[21,"UTAH TAX PLAN",-752],[21,"IRS 2025",-530],[22,"PAYCHECK 2",5800],
-[22,"PAYPAL",-32],[22,"UPSTART 3",-243],[22,"AFFIRM AMZN 1",-43],[23,"AFFIRM AMZN 2",-109],
-[25,"CHARIZARD",-144],[25,"CAR INSURANCE",-285],[27,"AFFIRM AMZN 3",-51],[28,"UPSTART 2",-425],
-[16,"CONCORA CARD FEES",-10],[28,"PHONE",-180],[29,"TOYOTA FINANCIAL",-769],[30,"APPLE CARD",-20]];
+var FLOW=[[1,"RENT",-3002.95],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
+[2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
+[4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",5549.85],
+[7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA",-117],[12,"USAA",-25],
+[13,"ENBRIDGE",-11.09],[15,"CAP ONE SAVOR",-25],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[15,"DELTA GOLD",-40],
+[16,"VERIZON",-67.69],[16,"AFFIRM AMZN 6",-116.41],[17,"CONCORA CARD FEES",-10],[17,"KLARNA",-213.34],
+[17,"CHASE",-416.56],[17,"BEST BUY",-100],[18,"CYBERTRUCK",-999],[20,"CITI COSTCO",-128.49],
+[21,"UPGRADE",-169.20],[21,"UTAH TAX PLAN",-752],[21,"UPSTART 3",-243.30],[21,"PACIFIC POWER",-208.22],
+[21,"STATE FARM",-253.23],[21,"TOYOTA FINANCIAL",-780],[22,"PAYCHECK 2",5549.85],[22,"PAYPAL",-64],
+[22,"AFFIRM AMZN 1",-43],[24,"AFFIRM AMZN 7",-108.41],[25,"CHARIZARD",-144],[27,"AFFIRM AMZN 3",-51],
+[28,"UPSTART 2",-422.39],[30,"APPLE CARD",-100]];
 /* The extra goes out the day after the first paycheck of the month, once rent
    has cleared. Sending it on the 23rd put it on the wrong side of rent and
    pushed the first week of the following month under. */
@@ -417,7 +438,7 @@ function confirmBal(name){state.acctAt=state.acctAt||{};state.acctAt[name]=ymd(n
    month and exactly where that month's extra payment went — so a card the
    extra clears in October stops getting extra (and stops drafting) after. */
 /* Accounts that start later than BAL_ASOF: no interest or drafts before this date. */
-var SEED_FROM={"CYBERTRUCK":"2027-01-19"};
+var SEED_FROM={"CYBERTRUCK":"2027-01-19","AMEX GOLD":"2026-12-04","DELTA GOLD":"2026-12-04","AFFIRM AMZN 6":"2026-12-04","AFFIRM AMZN 7":"2026-12-04","INTERMOUNTAIN":"2026-12-04"};
 function walk(end){
   var at=state.acctAt||{};
   var A=SEED.map(function(s){var f=parseYmd(at[s[0]]||SEED_FROM[s[0]]);
@@ -438,11 +459,12 @@ function walk(end){
       if(!(x.day===dom||(x.day>last&&dom===last)))return;
       var it=x.bal*x.apr/100/12;x.bal+=it;x.interest+=it;
       var pay=Math.min(x.min,x.bal);x.bal-=pay;x.paid+=pay;x.moved=true;
+      if(CHARGED_TO[x.name]){var cc=A.filter(function(y){return y.name===CHARGED_TO[x.name];})[0];if(cc){cc.bal+=pay;cc.moved=true;}}
       if(x.bal<0.5)x.bal=0;});
     if(dom===EXTRA_DAY){
       var pool=extraFor(d);
       var live=A.filter(function(x){return !x.noplan&&x.bal>0&&d>x.from;})
-        .map(function(x){return {ref:x,current:x.bal,apr:x.apr,kind:x.kind,limit:x.limit};})
+        .map(function(x){return {ref:x,name:x.name,current:x.bal,apr:x.apr,kind:x.kind,limit:x.limit};})
         .sort(rank);
       for(var j=0;j<live.length&&pool>0.005;j++){var x=live[j].ref,p=Math.min(pool,x.bal);
         x.bal-=p;x.paid+=p;pool-=p;x.moved=true;if(x.bal<0.5)x.bal=0;
@@ -487,12 +509,20 @@ function totals(){
    it costs almost nothing in interest. Among cards, the fullest one first:
    that is the one dragging the score hardest. Among loans, biggest interest
    bleed first, as before. */
+/* Dec 2026 order (Adacy): the fullest cards first, then Upstart 2 (32.32%),
+   then Upstart 1 (30.21%), then the other loans by APR. The 0% plans (Upstart 3,
+   Intermountain, Utah) only get extra once everything else is gone. Cards with
+   no known limit (Amex Gold, Delta) come after the limited cards. */
+var LOAN_FIRST=["UPSTART 2","UPSTART 1"], EXTRA_LAST={"UPSTART 3":1,"INTERMOUNTAIN":1,"UTAH TAX PLAN":1};
 function rank(p,q){
-  var pc=isCard(p)?1:0,qc=isCard(q)?1:0;
+  var pl=EXTRA_LAST[p.name]?1:0,ql=EXTRA_LAST[q.name]?1:0;
+  if(pl!==ql)return pl-ql;
+  var pc=p.kind==="CARD"?1:0,qc=q.kind==="CARD"?1:0;
   if(pc!==qc)return qc-pc;
-  if(pc)return util(q)-util(p)||q.current*q.apr-p.current*p.apr;
-  /* Loans: highest APR first, so a big low-rate debt (the IRS plan at ~10%)
-     never jumps ahead of a smaller 26-36% loan. Ties go to the bigger bleed. */
+  if(pc){var pu=p.limit>0?1:0,qu=q.limit>0?1:0;if(pu!==qu)return qu-pu;
+    return util(q)-util(p)||(q.apr-p.apr)||(q.current*q.apr-p.current*p.apr);}
+  var pi=LOAN_FIRST.indexOf(p.name),qi=LOAN_FIRST.indexOf(q.name);
+  if(pi<0)pi=99;if(qi<0)qi=99;if(pi!==qi)return pi-qi;
   return (q.apr-p.apr)||(q.current*q.apr-p.current*p.apr);
 }
 function targetAccount(){
@@ -519,9 +549,11 @@ function simulate(list,poolFn,maxMonths){
     var pool=poolFn(d,i0+k);
     A.forEach(function(x){var o=offsetMonth(d.getFullYear(),d.getMonth(),x.name);if(o&&x.bal>0){x.bal=Math.max(0,x.bal-o);}});
     A.forEach(function(x){if(x.bal>0){var it=x.bal*x.apr/100/12;x.bal+=it;interest+=it;}});
-    A.forEach(function(x){if(x.bal>0&&pool>0){var p=Math.min(x.min,x.bal,pool);x.bal-=p;pool-=p;}});
+    A.forEach(function(x){if(x.bal>0&&CHARGED_TO[x.name]){var p=Math.min(x.min,x.bal);x.bal-=p;
+      var cc=A.filter(function(y){return y.name===CHARGED_TO[x.name];})[0];if(cc)cc.bal+=p;}});
+    A.forEach(function(x){if(x.bal>0&&pool>0&&!CHARGED_TO[x.name]){var p=Math.min(x.min,x.bal,pool);x.bal-=p;pool-=p;}});
     var live=A.filter(function(x){return x.bal>0;}).map(function(x){
-        return {ref:x,current:x.bal,apr:x.apr,kind:x.kind,limit:x.limit};})
+        return {ref:x,name:x.name,current:x.bal,apr:x.apr,kind:x.kind,limit:x.limit};})
       .sort(rank).map(function(w){return w.ref;});
     for(var j=0;j<live.length&&pool>0.005;j++){
       var p2=Math.min(pool,live[j].bal);live[j].bal-=p2;pool-=p2;}
@@ -710,6 +742,11 @@ function flowEvents(d){
     ev=ev.filter(function(f){return f[1]!=="RENT";});
     if(d.getDate()===rd.getDate())ev=ev.concat(rent.map(function(f){return [rd.getDate(),f[1],f[2]];}));
   }
+  /* Utah drafts the 21st, or the next banking day when that is a weekend/holiday. */
+  var ud=new Date(d.getFullYear(),d.getMonth(),21),ug=0;while(!isBankDay(ud)&&ug++<12)ud.setDate(ud.getDate()+1);
+  if(ud.getDate()!==21){var ut=ev.filter(function(f){return f[1]==="UTAH TAX PLAN";});
+    ev=ev.filter(function(f){return f[1]!=="UTAH TAX PLAN";});
+    if(d.getDate()===ud.getDate())ev=ev.concat(ut.map(function(f){return [ud.getDate(),f[1],f[2]];}));}
   if(dis)ev=ev.concat([[d.getDate(),"DISABILITY",dis]]);
   if(gi)ev=ev.concat([[d.getDate(),"GI BILL HOUSING",gi]]);
   return ev;}
@@ -780,19 +817,19 @@ function viewDescent(){
   var line=p.pts.map(function(q,i){return (i?"L":"M")+xv(q.i).toFixed(1)+","+yv(q.total).toFixed(1);}).join(" ");
 
   var grid="";[0,.25,.5,.75,1].forEach(function(f){var v=maxY*f;
-    grid+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+yv(v)+'" y2="'+yv(v)+'" stroke="rgba(255,255,255,.06)"/>'+
-     '<text x="'+(PL-8)+'" y="'+(yv(v)+4)+'" text-anchor="end" font-size="10" fill="#6E6E6E" font-family="var(--mono)">'+(v?Math.round(v/1000)+"k":"0")+'</text>';});
+    grid+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+yv(v)+'" y2="'+yv(v)+'" stroke="rgba(250,249,245,.06)"/>'+
+     '<text x="'+(PL-8)+'" y="'+(yv(v)+4)+'" text-anchor="end" font-size="10" fill="#8E8B82" font-family="var(--mono)">'+(v?Math.round(v/1000)+"k":"0")+'</text>';});
   var step=lastI>24?4:3,xlab="";
   for(var i=0;i<=lastI;i+=step){
-    xlab+='<text x="'+xv(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#6E6E6E" font-family="var(--mono)">'+keyFromMi(i)+'</text>';}
+    xlab+='<text x="'+xv(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#8E8B82" font-family="var(--mono)">'+keyFromMi(i)+'</text>';}
   if((lastI%step)!==0)
-    xlab+='<text x="'+xv(lastI)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#6E6E6E" font-family="var(--mono)">'+keyFromMi(lastI)+'</text>';
+    xlab+='<text x="'+xv(lastI)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9" fill="#8E8B82" font-family="var(--mono)">'+keyFromMi(lastI)+'</text>';
 
   var dots="",dp=[];
   state.history.forEach(function(h){
     var d=new Date(h.date+"T00:00:00"),i=mi(d);
     if(i>=0&&i<=lastI){var X=xv(i),Y=yv(Math.min(h.total,maxY));dp.push((dp.length?"L":"M")+X+","+Y);
-      dots+='<circle cx="'+X+'" cy="'+Y+'" r="4.5" fill="var(--amber)" stroke="#000000" stroke-width="2"/>';}});
+      dots+='<circle cx="'+X+'" cy="'+Y+'" r="4.5" fill="var(--amber)" stroke="#262624" stroke-width="2"/>';}});
   var dline=dp.length>1?'<path d="'+dp.join(" ")+'" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3"/>':"";
 
   /* where the original plan said you would be this month, vs where you are */
@@ -810,15 +847,15 @@ function viewDescent(){
   var gx=function(i){return GPL+Math.max(0,i)/lastI*(W-GPL-46);};
   var gg="",gr="";
   for(var g=0;g<=lastI;g+=step){
-    gg+='<line x1="'+gx(g)+'" x2="'+gx(g)+'" y1="16" y2="'+(GH-20)+'" stroke="rgba(255,255,255,.06)"/>'+
-      '<text x="'+gx(g)+'" y="10" text-anchor="middle" font-size="9" fill="#6E6E6E" font-family="var(--mono)">'+keyFromMi(g)+'</text>';}
+    gg+='<line x1="'+gx(g)+'" x2="'+gx(g)+'" y1="16" y2="'+(GH-20)+'" stroke="rgba(250,249,245,.06)"/>'+
+      '<text x="'+gx(g)+'" y="10" text-anchor="middle" font-size="9" fill="#8E8B82" font-family="var(--mono)">'+keyFromMi(g)+'</text>';}
   var ni=nowIdx();
-  gg+='<line x1="'+gx(ni)+'" x2="'+gx(ni)+'" y1="16" y2="'+(GH-20)+'" stroke="rgba(124,92,255,.55)" stroke-dasharray="3 3"/>';
+  gg+='<line x1="'+gx(ni)+'" x2="'+gx(ni)+'" y1="16" y2="'+(GH-20)+'" stroke="rgba(217,119,87,.55)" stroke-dasharray="3 3"/>';
   rows.forEach(function(x,r){var y=22+r*RH,done=x.current<=0;
-    gr+='<text x="'+(GPL-8)+'" y="'+(y+8)+'" text-anchor="end" font-size="9" fill="'+(done?"#6E6E6E":"#B9BFD2")+'" font-weight="600"'+(done?' text-decoration="line-through"':'')+'>'+esc(x.name)+'</text>'+
-      '<rect x="'+gx(0)+'" y="'+y+'" width="'+Math.max(3,gx(x.i)-gx(0))+'" height="8" rx="4" fill="'+(done?"#2A2E3D":KINDCOL[x.kind])+'" opacity="'+(done?1:.8)+'"/>'+
+    gr+='<text x="'+(GPL-8)+'" y="'+(y+8)+'" text-anchor="end" font-size="9" fill="'+(done?"#8E8B82":"#C2C0B6")+'" font-weight="600"'+(done?' text-decoration="line-through"':'')+'>'+esc(x.name)+'</text>'+
+      '<rect x="'+gx(0)+'" y="'+y+'" width="'+Math.max(3,gx(x.i)-gx(0))+'" height="8" rx="4" fill="'+(done?"#3A3936":KINDCOL[x.kind])+'" opacity="'+(done?1:.8)+'"/>'+
       '<circle cx="'+gx(x.i)+'" cy="'+(y+4)+'" r="3" fill="var(--green)"/>'+
-      '<text x="'+(gx(x.i)+7)+'" y="'+(y+7.5)+'" font-size="8" fill="#6E6E6E" font-family="var(--mono)">'+(done?"PAID":x.gone)+'</text>';});
+      '<text x="'+(gx(x.i)+7)+'" y="'+(y+7.5)+'" font-size="8" fill="#8E8B82" font-family="var(--mono)">'+(done?"PAID":x.gone)+'</text>';});
 
   var tg=targetAccount(), carB=carAccounts().reduce(function(s,x){return s+Math.max(0,x.current);},0);
   var nx=nextExtra();
@@ -840,24 +877,24 @@ function viewDescent(){
   '<div class="card" style="padding:18px 14px 8px">'+
     '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 5px 10px;flex-wrap:wrap;gap:6px">'+
       '<div class="eyebrow">Balance to zero · '+monthsLeft+' months left</div>'+
-      '<div style="font-size:10px;color:var(--dim)"><span style="color:var(--cyan)">━</span> from today’s numbers &nbsp; <span style="color:#3A3A3A">┈</span> original plan &nbsp; <span style="color:var(--amber)">●</span> recorded</div></div>'+
+      '<div style="font-size:10px;color:var(--dim)"><span style="color:var(--cyan)">━</span> from today’s numbers &nbsp; <span style="color:#4A4844">┈</span> original plan &nbsp; <span style="color:var(--amber)">●</span> recorded</div></div>'+
     '<svg viewBox="0 0 '+W+' '+H+'">'+
       '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">'+
-        '<stop offset="0%" stop-color="#3E6AE1"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>'+
+        '<stop offset="0%" stop-color="#D97757"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient>'+
         '<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1">'+
-        '<stop offset="0%" stop-color="#3E6AE1" stop-opacity=".30"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>'+
+        '<stop offset="0%" stop-color="#D97757" stop-opacity=".30"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>'+
       grid+
-      '<path d="'+bline+'" fill="none" stroke="#3A3A3A" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+      '<path d="'+bline+'" fill="none" stroke="#4A4844" stroke-width="1.6" stroke-dasharray="5 4"/>'+
       '<path d="'+line+' L'+xv(p.pts[p.pts.length-1].i)+','+yv(0)+' L'+xv(p.pts[0].i)+','+yv(0)+' Z" fill="url(#ar)"/>'+
       '<path class="draw" d="'+line+'" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round"/>'+
       dline+dots+xlab+'</svg></div>'+
 
   '<div class="tiles">'+
-    tile("◇","#3E6AE1","Debt-free",freeKey,monthsLeft+" months · cars "+carKey)+
+    tile("◇","#D97757","Last payment",p.done?keyFromMi(p.zeroIdx-1):"not on this plan","$0 going into "+freeKey+" · cars "+carKey)+
     tile("⌂","#22C55E","House fund by Jun 2028",(function(){var h=houseFund();return h.months?money(h.total):"—";})(),(function(){var h=houseFund();return h.months?"Toyota paid off "+h.toyotaGone+", then "+money(h.monthly)+"/mo saved "+MONN[h.first.getMonth()]+"–Jun 2028":"Toyota isn\u2019t paid off before Jun 2028";})(),"#22C55E")+
     OFFSETS.map(function(o){return tile("$","#22C55E","Tax refund \u2192 "+o[3],money(o[4]),o[5]+" \u00b7 expected "+MONN[o[1]]+" "+o[0],"#22C55E");}).join("")+
     tile("✓","#22C55E","Accounts killed",t.paid+" of "+t.count,money(t.freed)+"/mo rolled into the target")+
-    tile("↺","#3E6AE1","Minimums due",money(t.min),"every month, non-auto")+
+    tile("↺","#D97757","Minimums due",money(t.min),"every month, non-auto")+
     tile("↑","#FFD60A","Next extra payment",money(nx.amt),MONN[nx.date.getMonth()]+" "+nx.date.getDate()+" · "+nx.parts.join(" + "),"#FFD60A")+
   '</div>'+
 
@@ -1087,7 +1124,9 @@ function viewNow(){
    negative anywhere in the forecast, or if debt-free lands after GOAL_BY.
    The catch-up figure is the flat monthly add to the extra that brings the
    plan back to GOAL_BY. */
-var GOAL_BY=new Date(2027,8,1);
+/* Goal reset 4 Dec 2026: debt-free within 12 months, i.e. the last payment goes out
+   in Dec 2027 and the plan holds $0 going into Jan 2028. GOAL_BY is that first $0 month. */
+var GOAL_BY=new Date(2028,0,1);
 function catchUp(){
   var goal=mi(GOAL_BY), list=planAccounts().map(function(x){return {name:x.name,bal:x.current,apr:x.apr,min:x.min,kind:x.kind,limit:x.limit};});
   for(var a=50;a<=3000;a+=50){
@@ -1099,11 +1138,11 @@ function viewStatus(){
   var col=ok?"var(--green)":"var(--red)", lines=[];
   if(cashBad)lines.push('Checking runs '+money(-tr.bal)+' short on '+fmtDate(tr.date)+'.');
   if(late>0){var cu=catchUp();
-    lines.push('Debt-free '+(p.done?keyFromMi(p.zeroIdx):"not in sight")+', '+late+' month'+(late>1?'s':'')+' past your '+keyFromMi(goal)+' goal.'+
+    lines.push('Last payment '+(p.done?keyFromMi(p.zeroIdx-1):"not in sight")+', '+late+' month'+(late>1?'s':'')+' past your '+keyFromMi(goal-1)+' goal.'+
       (cu?' About '+money(cu)+'/mo more to debt gets it back.':''));}
-  if(ok)lines.push('Debt-free '+keyFromMi(p.zeroIdx)+(late<0?', '+(-late)+' month'+(late<-1?'s':'')+' ahead of':', right on')+' your '+keyFromMi(goal)+' goal. Every bill covered.');
+  if(ok)lines.push('Last payment '+keyFromMi(p.zeroIdx-1)+(late<0?', '+(-late)+' month'+(late<-1?'s':'')+' ahead of':', right on')+' your '+keyFromMi(goal-1)+' goal. Every bill covered.');
   return '<div class="card pad" style="border-left:3px solid '+col+'">'+
-    '<div style="font-size:22px;font-weight:800;letter-spacing:-.01em;color:'+col+'">'+(ok?"On track":"Off track")+'</div>'+
+    '<div style="font:500 24px var(--serif);letter-spacing:-.01em;color:'+col+'">'+(ok?"On track":"Off track")+'</div>'+
     '<div style="font-size:13px;line-height:1.5;margin-top:4px;color:var(--tx)">'+lines.join(' ')+'</div></div>';
 }
 
@@ -1126,11 +1165,11 @@ function viewSpend(){
   return '<div class="grid">'+
   '<div class="hero" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">'+
     '<svg viewBox="0 0 130 130" style="width:130px;flex-shrink:0">'+
-      '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="#1A1A1A" stroke-width="13"/>'+
+      '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="#3A3936" stroke-width="13"/>'+
       '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="'+(over?"var(--red)":"url(#sg)")+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 65 65)"/>'+
-      '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3E6AE1"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient></defs>'+
-      '<text x="65" y="63" text-anchor="middle" font-size="21" font-weight="800" fill="#F4F4F4" font-family="var(--mono)">'+Math.round(pct)+'%</text>'+
-      '<text x="65" y="80" text-anchor="middle" font-size="9" fill="#6E6E6E">used</text></svg>'+
+      '<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D97757"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient></defs>'+
+      '<text x="65" y="63" text-anchor="middle" font-size="21" font-weight="800" fill="#FAF9F5" font-family="var(--mono)">'+Math.round(pct)+'%</text>'+
+      '<text x="65" y="80" text-anchor="middle" font-size="9" fill="#8E8B82">used</text></svg>'+
     '<div style="flex:1;min-width:170px">'+
       '<div class="eyebrow">Today · $'+VAR_DAILY+' a day for groceries, gas, everything unplanned</div>'+
       '<div class="num big" style="margin:7px 0 4px;color:'+(over?"var(--red)":"var(--green)")+'">'+(over?"−"+money(left):money(left))+'</div>'+
@@ -1219,7 +1258,7 @@ function viewMonth(){
     pays+='<line x1="'+xv(d)+'" x2="'+xv(d)+'" y1="'+PT+'" y2="'+(H-PB)+'" stroke="rgba(52,211,153,.4)" stroke-dasharray="3 3"/>'+
      '<text x="'+xv(d)+'" y="'+(PT+9)+'" text-anchor="middle" font-size="9" fill="var(--green)" font-weight="700">PAYDAY</text>';});
   var xl="";[1,5,10,15,20,25,30].forEach(function(d){
-    xl+='<text x="'+xv(d)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9.5" fill="#6E6E6E" font-family="var(--mono)">'+d+'</text>';});
+    xl+='<text x="'+xv(d)+'" y="'+(H-6)+'" text-anchor="middle" font-size="9.5" fill="#8E8B82" font-family="var(--mono)">'+d+'</text>';});
   var rows=tr.map(function(t){
     return '<tr><td class="num" style="width:40px;color:var(--dim)">'+t.day+'</td>'+
      '<td style="'+(t.amt>0?"font-weight:700;color:var(--green)":/^EXTRA/.test(t.name)?"font-weight:800;color:#FFD60A":"")+'">'+esc(t.name)+'</td>'+
@@ -1234,15 +1273,15 @@ function viewMonth(){
      '<p class="note" style="padding:6px 5px 10px;max-width:620px">Every account drafts from this one account. The line starts at zero on the 1st — wherever it dips, that much has to already be there. '+
        (t.paid?'<b>'+money(t.freed)+'/mo</b> of drafts have been removed because those accounts are paid off.':'')+'</p>'+
      '<svg viewBox="0 0 '+W+' '+H+'">'+
-       '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E31937" stop-opacity=".26"/><stop offset="100%" stop-color="#E31937" stop-opacity="0"/></linearGradient></defs>'+
-       '<line x1="'+PL+'" x2="'+(W-14)+'" y1="'+yv(0)+'" y2="'+yv(0)+'" stroke="rgba(255,255,255,.18)"/>'+
-       '<text x="'+(PL-8)+'" y="'+(yv(0)+4)+'" text-anchor="end" font-size="10" fill="#6E6E6E" font-family="var(--mono)">0</text>'+
+       '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E5534B" stop-opacity=".26"/><stop offset="100%" stop-color="#E5534B" stop-opacity="0"/></linearGradient></defs>'+
+       '<line x1="'+PL+'" x2="'+(W-14)+'" y1="'+yv(0)+'" y2="'+yv(0)+'" stroke="rgba(250,249,245,.18)"/>'+
+       '<text x="'+(PL-8)+'" y="'+(yv(0)+4)+'" text-anchor="end" font-size="10" fill="#8E8B82" font-family="var(--mono)">0</text>'+
        '<path d="'+path+' L'+xv(30)+','+yv(0)+' Z" fill="url(#rg)"/>'+
        '<path d="'+path+'" fill="none" stroke="var(--red)" stroke-width="2.3" stroke-linecap="round"/>'+marks+pays+xl+'</svg></div>'+
    '<div class="tiles">'+
-     tile("▦","#3E6AE1","Leaves every month",money(ev.filter(function(f){return f[2]<0;}).reduce(function(s,f){return s-f[2];},0)),"bills, minimums and the extra")+
+     tile("▦","#D97757","Leaves every month",money(ev.filter(function(f){return f[2]<0;}).reduce(function(s,f){return s-f[2];},0)),"bills, minimums and the extra")+
      tile("▲","#22C55E","Lands every month",money(ev.filter(function(f){return f[2]>0;}).reduce(function(s,f){return s+f[2];},0)),"pay"+(new Date()>=DIS_START?" and disability":""))+
-     tile("◈","#3E6AE1","Left at month end",signed(net),net<0?"short before everyday spending":"before everyday spending",net<0?"var(--red)":"var(--green)")+
+     tile("◈","#D97757","Left at month end",signed(net),net<0?"short before everyday spending":"before everyday spending",net<0?"var(--red)":"var(--green)")+
    '</div>'+
    '<div class="card pad" style="border-left:3px solid var(--amber)">'+
      '<div class="eyebrow">Two calls that fix most of this</div>'+
@@ -1279,8 +1318,8 @@ function bar(frac,col){
   var w=Math.max(0,Math.min(100,frac*100));
   return '<div style="position:relative;height:7px;border-radius:99px;background:var(--panel2);overflow:visible">'+
     '<i style="display:block;height:100%;width:'+w+'%;border-radius:99px;background:'+col+'"></i>'+
-    '<b style="position:absolute;left:30%;top:-3px;width:1px;height:13px;background:rgba(255,255,255,.35)"></b>'+
-    '<b style="position:absolute;left:10%;top:-3px;width:1px;height:13px;background:rgba(255,255,255,.2)"></b></div>';
+    '<b style="position:absolute;left:30%;top:-3px;width:1px;height:13px;background:rgba(250,249,245,.35)"></b>'+
+    '<b style="position:absolute;left:10%;top:-3px;width:1px;height:13px;background:rgba(250,249,245,.2)"></b></div>';
 }
 function utilCol(f){return f>=.75?"var(--red)":f>=.3?"var(--amber)":f>=.1?"var(--cyan)":"var(--green)";}
 function viewCredit(){
@@ -1327,10 +1366,10 @@ function viewCredit(){
       (by30?'On this plan the overall number is under 30% by <b>'+by30+'</b>':'')+(by10?' and under 10% by <b>'+by10+'</b>.':'.')+'</div></div>'+
 
   '<div class="tiles">'+
-    tile("\u25CE","#E31937","Cards over 30%",over30+" of "+live.length,money(costToThreshold(.3))+" clears all of them")+
+    tile("\u25CE","#E5534B","Cards over 30%",over30+" of "+live.length,money(costToThreshold(.3))+" clears all of them")+
     tile("\u25CB","#F59E0B","Under 10% everywhere",money(costToThreshold(.1)),"the point where cards stop hurting")+
     tile("\u2713","#22C55E","Open with $0 on them",keep.length,money(keepTotal)+" of limit \u2014 keep every one")+
-    tile("\u2191","#3E6AE1","Extra goes to",tg?esc(tg.name):"\u2014",tg&&isCard(tg)?Math.round(util(tg)*100)+"% full \u2014 fullest card first":"loans, once the cards are down")+
+    tile("\u2191","#D97757","Extra goes to",tg?esc(tg.name):"\u2014",tg&&isCard(tg)?Math.round(util(tg)*100)+"% full \u2014 fullest card first":"loans, once the cards are down")+
   '</div>'+
 
   '<div class="card"><div style="padding:15px 16px;border-bottom:1px solid var(--line)">'+
@@ -1486,8 +1525,8 @@ function windOut(){
   return reserve+
    '<div class="tiles">'+
     tile("\u25C8","#22C55E","Debt-free",a.free,(mo?mo+" month"+(mo>1?"s":"")+" sooner \u00b7 was "+b.free:"same month \u00b7 was "+b.free))+
-    tile("\u2193","#3E6AE1","Interest saved",money(saved),"across the rest of the payoff")+
-    tile("\u25CE","#E31937","Utilisation",Math.round(b.util*100)+"% \u2192 "+Math.round(a.util*100)+"%",a.over30+" card"+(a.over30===1?"":"s")+" over 30%, was "+b.over30)+
+    tile("\u2193","#D97757","Interest saved",money(saved),"across the rest of the payoff")+
+    tile("\u25CE","#E5534B","Utilisation",Math.round(b.util*100)+"% \u2192 "+Math.round(a.util*100)+"%",a.over30+" card"+(a.over30===1?"":"s")+" over 30%, was "+b.over30)+
     tile("\u2713","#F59E0B","Paid off outright",a.zeroed,money(a.freed)+"/mo of drafts freed")+
    '</div>'+
    '<div class="card"><div style="padding:15px 16px;border-bottom:1px solid var(--line)">'+
@@ -1589,13 +1628,13 @@ function rpPaint(){
     for(var q=0;q<pills.length;q++){var nm=pills[q].getAttribute("data-rp"),on=bal[nm]<=0.5;
       if(pills[q].dataset.on!==(on?"1":"0")){pills[q].dataset.on=on?"1":"0";
         pills[q].style.opacity=on?"1":".22";pills[q].style.color=on?"var(--green)":"var(--dim)";
-        pills[q].style.background=on?"rgba(34,197,94,.14)":"rgba(255,255,255,.04)";}}}
+        pills[q].style.background=on?"rgba(34,197,94,.14)":"rgba(250,249,245,.04)";}}}
 }
 function rpPills(){
   var p=plan();
   return planAccounts().filter(function(x){return x.current>0;})
     .sort(function(a,b){return (p.payoff[a.name]||"").localeCompare(p.payoff[b.name]||"");})
-    .map(function(x){return '<span class="pill" data-rp="'+esc(x.name)+'" style="background:rgba(255,255,255,.04);color:var(--dim);opacity:.22;margin:0 6px 6px 0;transition:opacity .35s,color .35s,background .35s">\u2713 '+esc(x.name)+'</span>';}).join("");
+    .map(function(x){return '<span class="pill" data-rp="'+esc(x.name)+'" style="background:rgba(250,249,245,.04);color:var(--dim);opacity:.22;margin:0 6px 6px 0;transition:opacity .35s,color .35s,background .35s">\u2713 '+esc(x.name)+'</span>';}).join("");
 }
 function viewReplay(){
   var p=plan();
@@ -1605,7 +1644,7 @@ function viewReplay(){
      '<canvas id="rp-3d" style="width:100%;display:block;touch-action:pan-y"></canvas>'+
      '<div style="display:flex;align-items:center;gap:10px;margin:6px 4px 0">'+
        '<button class="btn ghost" id="rp-play" data-act="rpplay" style="padding:7px 11px;min-width:44px">'+(RP.paused?"\u25B6":"\u2016")+'</button>'+
-       '<input type="range" id="rp-scrub" min="0" max="'+(p.pts.length-1)+'" step="0.02" value="'+RP.t+'" style="flex:1;padding:0;background:none;border:0;accent-color:#fff;height:28px" aria-label="Scrub through the plan"></div>'+
+       '<input type="range" id="rp-scrub" min="0" max="'+(p.pts.length-1)+'" step="0.02" value="'+RP.t+'" style="flex:1;padding:0;background:none;border:0;accent-color:#D97757;height:28px" aria-label="Scrub through the plan"></div>'+
      '<div id="rp-killed" style="text-align:left;min-height:26px;margin-top:8px">'+rpPills()+'</div></div>';
 }
 /* ---------------- 4D MODE ----------------
@@ -1630,24 +1669,24 @@ function rpDraw3d(dt){
   var tot=tv(k)+(tv(Math.min(k+1,n0))-tv(k))*fr;
   /* floor */
   g.lineWidth=dpr;
-  for(var m=0;m<=n0;m++){var a=P(X(m),0,-SZ/2),b=P(X(m),0,SZ/2);g.strokeStyle="rgba(255,255,255,"+(m<=t?0.35:0.15)+")";g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
-  for(var z=-1;z<=1;z++){var a1=P(X(0),0,z*SZ/2),b1=P(X(n0),0,z*SZ/2);g.strokeStyle="rgba(255,255,255,.2)";g.beginPath();g.moveTo(a1.x,a1.y);g.lineTo(b1.x,b1.y);g.stroke();}
+  for(var m=0;m<=n0;m++){var a=P(X(m),0,-SZ/2),b=P(X(m),0,SZ/2);g.strokeStyle="rgba(250,249,245,"+(m<=t?0.35:0.15)+")";g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
+  for(var z=-1;z<=1;z++){var a1=P(X(0),0,z*SZ/2),b1=P(X(n0),0,z*SZ/2);g.strokeStyle="rgba(250,249,245,.2)";g.beginPath();g.moveTo(a1.x,a1.y);g.lineTo(b1.x,b1.y);g.stroke();}
   /* height guides at the start */
   g.font=(9.5*dpr)+"px ui-monospace,Menlo,monospace";
-  for(var q=1;q<=3;q++){var v=start*q/3,a2=P(X(0),Y(v),-SZ/2),b2=P(X(0),Y(v),SZ/2);g.strokeStyle="rgba(255,255,255,.2)";g.beginPath();g.moveTo(a2.x,a2.y);g.lineTo(b2.x,b2.y);g.stroke();
-    var lab="$"+Math.round(v/1000)+"k",lw=g.measureText(lab).width||24*dpr;g.strokeStyle="rgba(255,255,255,.25)";g.beginPath();g.moveTo(6*dpr+lw+4*dpr,a2.y);g.lineTo(a2.x,a2.y);g.stroke();
+  for(var q=1;q<=3;q++){var v=start*q/3,a2=P(X(0),Y(v),-SZ/2),b2=P(X(0),Y(v),SZ/2);g.strokeStyle="rgba(250,249,245,.2)";g.beginPath();g.moveTo(a2.x,a2.y);g.lineTo(b2.x,b2.y);g.stroke();
+    var lab="$"+Math.round(v/1000)+"k",lw=g.measureText(lab).width||24*dpr;g.strokeStyle="rgba(250,249,245,.25)";g.beginPath();g.moveTo(6*dpr+lw+4*dpr,a2.y);g.lineTo(a2.x,a2.y);g.stroke();
     g.fillStyle="#fff";g.textAlign="left";g.fillText(lab,6*dpr,a2.y+3.5*dpr);}
   /* the path ahead, faint */
   var pts=[];for(var m2=0;m2<=n0;m2++)pts.push(P(X(m2),Y(tv(m2)),0));
-  g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=2*dpr;g.setLineDash([5*dpr,5*dpr]);g.beginPath();pts.forEach(function(q,i){i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);});g.stroke();g.setLineDash([]);
+  g.strokeStyle="rgba(250,249,245,.45)";g.lineWidth=2*dpr;g.setLineDash([5*dpr,5*dpr]);g.beginPath();pts.forEach(function(q,i){i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);});g.stroke();g.setLineDash([]);
   /* the ribbon so far */
   var head=P(X(t),Y(tot),0),drawn=pts.slice(0,k+1).concat([head]);
   /* fill to the floor */
   var floorEnd=P(X(t),0,0),floor0=P(X(0),0,0);
-  var fg=g.createLinearGradient(0,P(0,SY,0).y,0,floor0.y);fg.addColorStop(0,"rgba(255,255,255,.28)");fg.addColorStop(1,"rgba(255,255,255,0)");
+  var fg=g.createLinearGradient(0,P(0,SY,0).y,0,floor0.y);fg.addColorStop(0,"rgba(250,249,245,.28)");fg.addColorStop(1,"rgba(250,249,245,0)");
   g.fillStyle=fg;g.beginPath();drawn.forEach(function(q,i){i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);});g.lineTo(floorEnd.x,floorEnd.y);g.lineTo(floor0.x,floor0.y);g.closePath();g.fill();
   /* glow pass then the line, colour shifting white → green along it */
-  var lg=Math.abs(head.x-drawn[0].x)>1?g.createLinearGradient(drawn[0].x,0,head.x,0):null;if(lg){lg.addColorStop(0,"rgba(255,255,255,1)");lg.addColorStop(1,"rgba(34,197,94,1)");}else lg="#fff";
+  var lg=Math.abs(head.x-drawn[0].x)>1?g.createLinearGradient(drawn[0].x,0,head.x,0):null;if(lg){lg.addColorStop(0,"rgba(250,249,245,1)");lg.addColorStop(1,"rgba(34,197,94,1)");}else lg="#fff";
   g.lineJoin="round";g.lineCap="round";
   g.strokeStyle="rgba(120,220,160,.3)";g.lineWidth=12*dpr;g.beginPath();drawn.forEach(function(q,i){i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);});g.stroke();
   g.strokeStyle=lg;g.lineWidth=4.5*dpr;g.beginPath();drawn.forEach(function(q,i){i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);});g.stroke();
@@ -1672,9 +1711,9 @@ function rpDraw3d(dt){
   g.fillStyle=gl;g.beginPath();g.arc(head.x,head.y,16*dpr,0,Math.PI*2);g.fill();
   g.fillStyle="#fff";g.beginPath();g.arc(head.x,head.y,5.5*dpr,0,Math.PI*2);g.fill();
   /* drop line from the head to the floor, and the month under it */
-  g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=dpr;g.setLineDash([2*dpr,3*dpr]);g.beginPath();g.moveTo(head.x,head.y);g.lineTo(floorEnd.x,floorEnd.y);g.stroke();g.setLineDash([]);
+  g.strokeStyle="rgba(250,249,245,.35)";g.lineWidth=dpr;g.setLineDash([2*dpr,3*dpr]);g.beginPath();g.moveTo(head.x,head.y);g.lineTo(floorEnd.x,floorEnd.y);g.stroke();g.setLineDash([]);
   g.fillStyle="#fff";g.font="700 "+(10*dpr)+"px ui-monospace,Menlo,monospace";g.textAlign="center";g.fillText(keyFromMi(p.pts[k].i),floorEnd.x,floorEnd.y+14*dpr);
-  var l0=P(X(0),0,SZ/2),l1=P(X(n0),0,SZ/2);g.fillStyle="rgba(255,255,255,.75)";g.font=(9.5*dpr)+"px ui-monospace,Menlo,monospace";g.fillText(keyFromMi(p.pts[0].i),l0.x,l0.y+14*dpr);g.fillText(keyFromMi(p.pts[n0].i),l1.x,l1.y+14*dpr);
+  var l0=P(X(0),0,SZ/2),l1=P(X(n0),0,SZ/2);g.fillStyle="rgba(250,249,245,.75)";g.font=(9.5*dpr)+"px ui-monospace,Menlo,monospace";g.fillText(keyFromMi(p.pts[0].i),l0.x,l0.y+14*dpr);g.fillText(keyFromMi(p.pts[n0].i),l1.x,l1.y+14*dpr);
   if(tot<=0.5){if(!RP.done){RP.done=true;RP.doneAt=now;}var age=Math.min(1,(now-RP.doneAt)/900);
     g.fillStyle="rgba(34,197,94,"+age.toFixed(2)+")";g.font="800 "+(20*dpr)+"px -apple-system,Helvetica,sans-serif";g.textAlign="center";g.fillText("DEBT FREE",W/2,H*0.2);}
   else RP.done=false;
@@ -1694,7 +1733,7 @@ function render(){
   document.getElementById("mnav").innerHTML=TABS.map(function(x){
     return '<button data-tab="'+x[0]+'" data-on="'+(tab===x[0])+'">'+x[1]+'</button>';}).join("");
   var p=plan(),c=cars();
-  document.getElementById("sidefree").textContent=p.done?keyFromMi(p.zeroIdx):"—";
+  document.getElementById("sidefree").textContent=p.done?"Last payment "+keyFromMi(p.zeroIdx-1):"—";
   document.getElementById("sidecars").textContent=(c.done?"Cars "+keyFromMi(c.zeroIdx):"")+" · "+p.months+" mo left";
   var tg=targetAccount(),u=utilNow();
   document.getElementById("view").innerHTML = '<div class="grid">'+(
@@ -1773,7 +1812,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-11-10T19:20";
+var BUILD="2026-12-04T12:30";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
