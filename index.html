@@ -213,7 +213,7 @@ function disabilityPayOn(d){
    going out before the benefit started. DIS_TO_DEBT is the slice of the $1,700
    that goes to debt rather than to bills — $700, the amount that clears the
    plan inside twelve months. The other $1,000 stays in checking. */
-var EXTRA_BASE=615, DIS_TO_DEBT=700;
+var EXTRA_BASE=865, DIS_TO_DEBT=700;
 
 /* Post-9/11 GI Bill housing allowance for the Fall 2026 semester at SLCC.
    $2,000 paid on the 1st, one month behind: Oct, Nov and Dec 2026 only.
@@ -238,12 +238,13 @@ function giPayOn(d){var g=giFor(d);if(!g)return 0;
    left - so that is the extra. January 2027 also gets the $999 the Cybertruck
    does not take until its first payment on 18 Feb 2027. */
 /* Jan-Mar 2027 also get the ~$106 FSD would have cost (cancelled until April). */
-/* Rent: he pays $3,000 a month but Stonebrook charges ~$2,750 (rent 2,500 + fees and
-   utilities), so a credit builds - $987.50 on 4 Dec 2026, ~+$247/mo. It covers a whole
-   month by Aug 2027, so Sep 2027 rent is skipped (RENT_SKIP) and that $3,000 goes to debt. */
-var RENT_SKIP=[[2027,8]];
+/* Rent (4 Dec 2026): Stonebrook charges ~$2,750 (rent 2,500 + $130 amenity + $30 tax +
+   ~$90 utilities/fees). He had been paying $3,000, which built a $987.50 credit. From
+   Jan 2027 he pays only the billed amount; the credit comes off January's payment, and
+   the ~$250/mo difference goes to debt (EXTRA_BASE). */
+var RENT_SKIP=[];
 function rentSkipped(d){return RENT_SKIP.some(function(r){return d.getFullYear()===r[0]&&d.getMonth()===r[1];});}
-var CAR_GAP=[[2027,0,999+90,"before the Cybertruck starts + FSD paused"],[2027,1,90,"FSD paused"],[2027,2,90,"FSD paused"],[2027,8,3000,"rent covered by the Stonebrook credit"]];
+var CAR_GAP=[[2027,0,999+90,"before the Cybertruck starts + FSD paused"],[2027,1,90,"FSD paused"],[2027,2,90,"FSD paused"]];
 function carGapLabel(d){var l="";CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])l=c[3];});return l;}
 function carGapFor(d){var t=0;CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])t+=c[2];});return t;}
 function plannedExtra(d){var g=giFor(d);
@@ -352,7 +353,7 @@ var ISACCT={};SEED.forEach(function(s){ISACCT[s[0]]=1;});
 var BASE_MIN=SEED.filter(function(s){return !NOPLAN[s[0]]&&!CHARGED_TO[s[0]];}).reduce(function(a,s){return a+s[3];},0);
 var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){return a+s[3];},0);
 
-var FLOW=[[1,"RENT",-3000],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
+var FLOW=[[1,"RENT",-2750],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
 [4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",5549.85],
 [7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
@@ -740,6 +741,7 @@ function rentDay(y,m){var r=new Date(y,m,1),g=0;while(!isBankDay(r)&&g++<12)r.se
    [day, name, amount, first month (y, m0), last month (y, m0)]. */
 var TEMP_BILLS=[[5,"RO MEMBERSHIP",-297,2026,11,2026,11],
   [8,"SAVINGS \u2192 CHRISTMAS",-1250,2026,10,2026,10],[8,"SAVINGS \u2192 CHRISTMAS",-1000,2026,11,2026,11],
+  [1,"STONEBROOK CREDIT",987.50,2027,0,2027,0],
   /* FSD cancelled 4 Dec 2026; he plans to restart it in April 2027 ($99 + tax). */
   [10,"TESLA FSD",-95,2027,3,2035,11]];
 function tempBills(d){var k=d.getFullYear()*12+d.getMonth();
@@ -1824,7 +1826,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T13:40";
+var BUILD="2026-12-04T13:55";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
