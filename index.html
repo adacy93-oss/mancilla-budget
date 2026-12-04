@@ -739,7 +739,8 @@ function liveFlow(when){
 }
 /* Rent is due the 1st, but when the 1st is a weekend or a holiday it goes
    out on the next banking day. */
-function rentDay(y,m){var r=new Date(y,m,1),g=0;while(!isBankDay(r)&&g++<12)r.setDate(r.getDate()+1);return r;}
+/* 4 Dec 2026: Adacy - rent always goes out on the 1st, weekends and holidays included. */
+function rentDay(y,m){return new Date(y,m,1);}
 /* Bills that only run for a set number of months.
    [day, name, amount, first month (y, m0), last month (y, m0)]. */
 var TEMP_BILLS=[[5,"RO MEMBERSHIP",-297,2026,11,2026,11],
@@ -1841,7 +1842,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T14:55";
+var BUILD="2026-12-04T15:05";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
