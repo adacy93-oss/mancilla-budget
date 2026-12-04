@@ -425,7 +425,9 @@ var BAL_ASOF="2026-09-15";
    15 Mar 2027 if he files in early February. Once the CP49 notice arrives,
    type the real IRS balance and this stops mattering (walk() ignores dates
    before an account's confirmed date). */
-var OFFSETS=[[2027,2,15,"IRS 2025",3000,"2026 tax refund applied by the IRS"]];
+/* 4 Dec 2026 estimate from the Nov 20 stub: ~$108k wages, ~$8,250 federal withheld vs ~$4,150 tax
+   (MFJ, 2 kids) -> ~$4,000 refund, kept by the IRS. Utah ~break-even, nothing counted. */
+var OFFSETS=[[2027,2,15,"IRS 2025",4000,"2026 federal refund (est.) applied by the IRS"]];
 function offsetOn(d,name){var t=0;OFFSETS.forEach(function(o){if(o[3]===name&&d.getFullYear()===o[0]&&d.getMonth()===o[1]&&d.getDate()===o[2])t+=o[4];});return t;}
 function offsetMonth(y,m,name){var t=0;OFFSETS.forEach(function(o){if(o[3]===name&&o[0]===y&&o[1]===m)t+=o[4];});return t;}
 var _est=null;
@@ -1812,7 +1814,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T12:30";
+var BUILD="2026-12-04T12:45";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
