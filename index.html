@@ -238,7 +238,13 @@ function giPayOn(d){var g=giFor(d);if(!g)return 0;
    left - so that is the extra. January 2027 also gets the $999 the Cybertruck
    does not take until its first payment on 18 Feb 2027. */
 /* Jan-Mar 2027 also get the ~$106 FSD would have cost (cancelled until April). */
-var CAR_GAP=[[2027,0,999+90],[2027,1,90],[2027,2,90]];
+/* Rent: he pays $3,000 a month but Stonebrook charges ~$2,750 (rent 2,500 + fees and
+   utilities), so a credit builds - $987.50 on 4 Dec 2026, ~+$247/mo. It covers a whole
+   month by Aug 2027, so Sep 2027 rent is skipped (RENT_SKIP) and that $3,000 goes to debt. */
+var RENT_SKIP=[[2027,8]];
+function rentSkipped(d){return RENT_SKIP.some(function(r){return d.getFullYear()===r[0]&&d.getMonth()===r[1];});}
+var CAR_GAP=[[2027,0,999+90,"before the Cybertruck starts + FSD paused"],[2027,1,90,"FSD paused"],[2027,2,90,"FSD paused"],[2027,8,3000,"rent covered by the Stonebrook credit"]];
+function carGapLabel(d){var l="";CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])l=c[3];});return l;}
 function carGapFor(d){var t=0;CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])t+=c[2];});return t;}
 function plannedExtra(d){var g=giFor(d);
   return EXTRA_BASE+(d>=DIS_START?DIS_TO_DEBT:0)+(g?g.debt:0)+carGapFor(d);}
@@ -285,7 +291,7 @@ function nextExtra(){
   var parts=[money(EXTRA_BASE)+" base"];
   if(d>=DIS_START)parts.push(money(DIS_TO_DEBT)+" disability");
   if(g&&g.debt)parts.push(money(g.debt)+" GI Bill");
-  if(carGapFor(d))parts.push(money(carGapFor(d))+(d.getMonth()===0?" before the Cybertruck starts + FSD paused":" FSD paused"));
+  if(carGapFor(d))parts.push(money(carGapFor(d))+" "+carGapLabel(d));
   var hb=heldBack(d);if(hb>0.5)parts.push("\u2212 "+money(hb)+" held back for bills");
   var split=P?P.extras.slice().sort(function(a,b){return b[1]-a[1];}):[];
   var before=P?P.start:{};
@@ -346,7 +352,7 @@ var ISACCT={};SEED.forEach(function(s){ISACCT[s[0]]=1;});
 var BASE_MIN=SEED.filter(function(s){return !NOPLAN[s[0]]&&!CHARGED_TO[s[0]];}).reduce(function(a,s){return a+s[3];},0);
 var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){return a+s[3];},0);
 
-var FLOW=[[1,"RENT",-3002.95],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
+var FLOW=[[1,"RENT",-3000],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
 [4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",5549.85],
 [7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
@@ -741,6 +747,7 @@ function tempBills(d){var k=d.getFullYear()*12+d.getMonth();
     .map(function(b){return [b[0],b[1],b[2]];});}
 function flowEvents(d){
   var dis=disabilityPayOn(d), gi=giPayOn(d), ev=liveFlow(d).concat(tempBills(d));
+  if(rentSkipped(d))ev=ev.filter(function(f){return f[1]!=="RENT";});
   var rd=rentDay(d.getFullYear(),d.getMonth());
   if(rd.getDate()!==1){
     var rent=ev.filter(function(f){return f[1]==="RENT";});
@@ -949,7 +956,7 @@ function viewDescent(){
    debt-free date. */
 function monthlySurplus(d){
   var inc=0,bills=0;
-  FLOW.forEach(function(f){if(ISACCT[f[1]])return;if(f[2]>0)inc+=f[2];else bills-=f[2];});
+  FLOW.forEach(function(f){if(ISACCT[f[1]])return;if(f[1]==="RENT"&&rentSkipped(d))return;if(f[2]>0)inc+=f[2];else bills-=f[2];});
   var g=giFor(d);
   inc+=(d>=DIS_START?DISABILITY:0)+(g?g.amt:0);
   return inc-bills-BASE_MIN-CAR_MIN-plannedExtra(d)-VAR_DAILY*30.4;
@@ -1817,7 +1824,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T13:25";
+var BUILD="2026-12-04T13:40";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
