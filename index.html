@@ -238,7 +238,7 @@ function giPayOn(d){var g=giFor(d);if(!g)return 0;
    left - so that is the extra. January 2027 also gets the $999 the Cybertruck
    does not take until its first payment on 18 Feb 2027. */
 /* Jan-Mar 2027 also get the ~$106 FSD would have cost (cancelled until April). */
-var CAR_GAP=[[2027,0,999+100],[2027,1,100],[2027,2,100]];
+var CAR_GAP=[[2027,0,999+90],[2027,1,90],[2027,2,90]];
 function carGapFor(d){var t=0;CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])t+=c[2];});return t;}
 function plannedExtra(d){var g=giFor(d);
   return EXTRA_BASE+(d>=DIS_START?DIS_TO_DEBT:0)+(g?g.debt:0)+carGapFor(d);}
@@ -349,7 +349,7 @@ var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){
 var FLOW=[[1,"RENT",-3002.95],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
 [4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",5549.85],
-[7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-10.72],[12,"USAA",-25],
+[7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
 [13,"ENBRIDGE",-11.09],[15,"CAP ONE SAVOR",-25],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[15,"DELTA GOLD",-40],
 [16,"VERIZON",-67.69],[16,"AFFIRM AMZN 6",-116.41],[17,"CONCORA CARD FEES",-10],[17,"KLARNA",-213.34],
 [17,"CHASE",-416.56],[17,"BEST BUY",-100],[18,"CYBERTRUCK",-999],[20,"CITI COSTCO",-128.49],
@@ -733,9 +733,9 @@ function rentDay(y,m){var r=new Date(y,m,1),g=0;while(!isBankDay(r)&&g++<12)r.se
 /* Bills that only run for a set number of months.
    [day, name, amount, first month (y, m0), last month (y, m0)]. */
 var TEMP_BILLS=[[5,"RO MEMBERSHIP",-297,2026,11,2026,11],
-  [8,"SAVINGS \u2192 CHRISTMAS",-1250,2026,10,2026,11],
+  [8,"SAVINGS \u2192 CHRISTMAS",-1250,2026,10,2026,10],[8,"SAVINGS \u2192 CHRISTMAS",-1000,2026,11,2026,11],
   /* FSD cancelled 4 Dec 2026; he plans to restart it in April 2027 ($99 + tax). */
-  [10,"TESLA FSD",-106.17,2027,3,2035,11]];
+  [10,"TESLA FSD",-95,2027,3,2035,11]];
 function tempBills(d){var k=d.getFullYear()*12+d.getMonth();
   return TEMP_BILLS.filter(function(b){return k>=b[3]*12+b[4]&&k<=b[5]*12+b[6];})
     .map(function(b){return [b[0],b[1],b[2]];});}
@@ -1817,7 +1817,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T13:15";
+var BUILD="2026-12-04T13:25";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
