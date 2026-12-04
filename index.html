@@ -744,16 +744,19 @@ function rentDay(y,m){var r=new Date(y,m,1),g=0;while(!isBankDay(r)&&g++<12)r.se
    [day, name, amount, first month (y, m0), last month (y, m0)]. */
 var TEMP_BILLS=[[5,"RO MEMBERSHIP",-297,2026,11,2026,11],
   [8,"SAVINGS \u2192 CHRISTMAS",-1250,2026,10,2026,10],[8,"SAVINGS \u2192 CHRISTMAS",-1000,2026,11,2026,11],
-  [1,"STONEBROOK CREDIT",987.50,2027,0,2027,0],
   /* FSD cancelled 4 Dec 2026; he plans to restart it in April 2027 ($99 + tax). */
   [10,"TESLA FSD",-95,2027,3,2035,11]];
 function tempBills(d){var k=d.getFullYear()*12+d.getMonth();
   return TEMP_BILLS.filter(function(b){return k>=b[3]*12+b[4]&&k<=b[5]*12+b[6];})
     .map(function(b){return [b[0],b[1],b[2]];});}
+var RENT_AMT={"2027-1":1762.50};
 var PAY_OVERRIDE={"2026-12|PAYCHECK 1":5};
 function flowEvents(d){
   var dis=disabilityPayOn(d), gi=giPayOn(d), ev=liveFlow(d).concat(tempBills(d));
   if(rentSkipped(d))ev=ev.filter(function(f){return f[1]!=="RENT";});
+  /* Jan 2027: the $987.50 Stonebrook credit comes off the rent payment itself. */
+  var rk=d.getFullYear()+"-"+(d.getMonth()+1);
+  if(RENT_AMT[rk])ev=ev.map(function(f){return f[1]==="RENT"?[f[0],"RENT",-RENT_AMT[rk]]:f;});
   var rd=rentDay(d.getFullYear(),d.getMonth());
   if(rd.getDate()!==1){
     var rent=ev.filter(function(f){return f[1]==="RENT";});
@@ -1838,7 +1841,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T14:40";
+var BUILD="2026-12-04T14:55";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
