@@ -358,7 +358,7 @@ var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){
 
 var FLOW=[[1,"RENT",-2750],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
-[4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",4730],
+[4,"UPSTART 1",-318.31],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",4730.34],
 [7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
 [13,"ENBRIDGE",-11.09],[15,"CAP ONE SAVOR",-25],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[15,"DELTA GOLD",-40],
 [16,"VERIZON",-67.69],[16,"AFFIRM AMZN 6",-116.41],[17,"CONCORA CARD FEES",-10],[17,"KLARNA",-213.34],
@@ -750,6 +750,7 @@ var TEMP_BILLS=[[5,"RO MEMBERSHIP",-297,2026,11,2026,11],
 function tempBills(d){var k=d.getFullYear()*12+d.getMonth();
   return TEMP_BILLS.filter(function(b){return k>=b[3]*12+b[4]&&k<=b[5]*12+b[6];})
     .map(function(b){return [b[0],b[1],b[2]];});}
+var PAY_OVERRIDE={"2026-12|PAYCHECK 1":5};
 function flowEvents(d){
   var dis=disabilityPayOn(d), gi=giPayOn(d), ev=liveFlow(d).concat(tempBills(d));
   if(rentSkipped(d))ev=ev.filter(function(f){return f[1]!=="RENT";});
@@ -764,6 +765,14 @@ function flowEvents(d){
   if(ud.getDate()!==21){var ut=ev.filter(function(f){return f[1]==="UTAH TAX PLAN";});
     ev=ev.filter(function(f){return f[1]!=="UTAH TAX PLAN";});
     if(d.getDate()===ud.getDate())ev=ev.concat(ut.map(function(f){return [ud.getDate(),f[1],f[2]];}));}
+  /* Paychecks: when the 7th or 22nd is a weekend/holiday, ADP pays the banking day
+     before (Nov 6, Nov 20 2026). PAY_OVERRIDE holds dates ADP actually scheduled. */
+  var pays=ev.filter(function(f){return /^PAYCHECK/.test(f[1]);});
+  if(pays.length){ev=ev.filter(function(f){return !/^PAYCHECK/.test(f[1]);});
+    pays.forEach(function(f){var k=d.getFullYear()+"-"+(d.getMonth()+1)+"|"+f[1];
+      var pd=new Date(d.getFullYear(),d.getMonth(),PAY_OVERRIDE[k]||f[0]),pg=0;
+      while(!isBankDay(pd)&&!PAY_OVERRIDE[k]&&pg++<12)pd.setDate(pd.getDate()-1);
+      if(pd.getDate()===d.getDate())ev=ev.concat([[d.getDate(),f[1],f[2]]]);});}
   if(dis)ev=ev.concat([[d.getDate(),"DISABILITY",dis]]);
   if(gi)ev=ev.concat([[d.getDate(),"GI BILL HOUSING",gi]]);
   return ev;}
@@ -1829,7 +1838,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T14:25";
+var BUILD="2026-12-04T14:40";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
