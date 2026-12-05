@@ -247,7 +247,7 @@ function giPayOn(d){var g=giFor(d);if(!g)return 0;
    the ~$250/mo difference goes to debt (EXTRA_BASE). */
 var RENT_SKIP=[];
 function rentSkipped(d){return RENT_SKIP.some(function(r){return d.getFullYear()===r[0]&&d.getMonth()===r[1];});}
-var CAR_GAP=[[2027,0,999+90,"before the Cybertruck starts + FSD paused"],[2027,1,90,"FSD paused"],[2027,2,90,"FSD paused"]];
+var CAR_GAP=[[2027,0,1006.88+90,"before the Cybertruck starts + FSD paused"],[2027,1,90,"FSD paused"],[2027,2,90,"FSD paused"]];
 function carGapLabel(d){var l="";CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])l=c[3];});return l;}
 function carGapFor(d){var t=0;CAR_GAP.forEach(function(c){if(d.getFullYear()===c[0]&&d.getMonth()===c[1])t+=c[2];});return t;}
 function plannedExtra(d){var g=giFor(d);
@@ -334,9 +334,9 @@ var SEED=[
     APR 10 = IRS interest plus the failure-to-pay penalty (estimate). Utah: 12-month
     plan, $752 on the 21st (next banking day on a weekend), ends Mar 2027. */
  ["IRS 2025",16544.60,10.0,530,9,"LOAN",0],["UTAH TAX PLAN",2962.86,0.0,752,21,"LOAN",0],
- /* Cybertruck: Jennifer's name, household cash. $68,000 at 5.9%/84 mo, $999 from 18 Feb 2027.
+ /* Cybertruck: Jennifer's name, household cash. $68,477.37 at 5.9%/84 mo, $1,006.88 from 8 Feb 2027.
     Toyota: $769 scheduled, $780 actually drafts on the 21st. Ally paid off Nov 2026 - removed. */
- ["CYBERTRUCK",68000,5.9,999,18,"AUTO",0],["TOYOTA FINANCIAL",37290.83,8.01,780,21,"AUTO",0]];
+ ["CYBERTRUCK",68477.37,5.9,1006.88,8,"AUTO",0],["TOYOTA FINANCIAL",37290.83,8.01,780,21,"AUTO",0]];
 
 /* Payments that are charged to a card instead of leaving checking. The plan's
    payment moves the balance onto that card each month. */
@@ -362,7 +362,7 @@ var FLOW=[[1,"RENT",-2750],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
 [13,"ENBRIDGE",-11.09],[15,"CAP ONE SAVOR",-25],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[15,"DELTA GOLD",-40],
 [16,"VERIZON",-67.69],[16,"AFFIRM AMZN 6",-116.41],[17,"CONCORA CARD FEES",-10],[17,"KLARNA",-213.34],
-[17,"CHASE",-416.56],[17,"BEST BUY",-100],[18,"CYBERTRUCK",-999],[20,"CITI COSTCO",-128.49],
+[17,"CHASE",-416.56],[17,"BEST BUY",-100],[8,"CYBERTRUCK",-1006.88],[20,"CITI COSTCO",-128.49],
 [21,"UPGRADE",-169.20],[21,"UTAH TAX PLAN",-752],[21,"UPSTART 3",-243.30],[21,"PACIFIC POWER",-208.22],
 [21,"STATE FARM",-253.23],[21,"TOYOTA FINANCIAL",-780],[22,"PAYCHECK 2",5549.85],[22,"PAYPAL",-64],
 [22,"AFFIRM AMZN 1",-43],[24,"AFFIRM AMZN 7",-108.41],[25,"CHARIZARD",-144],[27,"AFFIRM AMZN 3",-51],
@@ -451,10 +451,12 @@ function confirmBal(name){state.acctAt=state.acctAt||{};state.acctAt[name]=ymd(n
    month and exactly where that month's extra payment went — so a card the
    extra clears in October stops getting extra (and stops drafting) after. */
 /* Accounts that start later than BAL_ASOF: no interest or drafts before this date. */
-var SEED_FROM={"CYBERTRUCK":"2027-01-19","AMEX GOLD":"2026-12-04","DELTA GOLD":"2026-12-04","AFFIRM AMZN 6":"2026-12-04","AFFIRM AMZN 7":"2026-12-04","INTERMOUNTAIN":"2026-12-04"};
+/* Cybertruck contract: $68,477.37 at 5.9%, 84 x $1,006.88, monthly from 8 Feb 2027. */
+var SEED_FROM={"CYBERTRUCK":"2027-01-09","AMEX GOLD":"2026-12-04","DELTA GOLD":"2026-12-04","AFFIRM AMZN 6":"2026-12-04","AFFIRM AMZN 7":"2026-12-04","INTERMOUNTAIN":"2026-12-04"};
 function walk(end){
   var at=state.acctAt||{};
   var A=SEED.map(function(s){var f=parseYmd(at[s[0]]||SEED_FROM[s[0]]);
+    if(SEED_FROM[s[0]]&&parseYmd(SEED_FROM[s[0]])>f)f=parseYmd(SEED_FROM[s[0]]); /* never before the first payment */
     return {name:s[0],apr:s[2],min:s[3],day:s[4],kind:s[5],limit:s[6]||0,noplan:!!NOPLAN[s[0]],
             bal:typedBal(s),from:f,moved:false,paid:0,interest:0};});
   var start=A.reduce(function(m,x){return x.from<m?x.from:m;},end);
@@ -1842,7 +1844,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T15:05";
+var BUILD="2026-12-04T18:20";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
