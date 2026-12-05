@@ -261,17 +261,21 @@ function plannedExtra(d){var g=giFor(d);
 var EXTRA_FLOOR=100, _cuts={};
 function heldBack(d){return Math.min(plannedExtra(d),_cuts[d.getFullYear()*12+d.getMonth()]||0);}
 function extraFor(d){return Math.max(0,plannedExtra(d)-heldBack(d));}
+function cutFor(d){return _cuts[d.getFullYear()*12+d.getMonth()]||0;}
+/* Look six months ahead when sizing extras, so no month in that window goes red. */
+var CUT_HORIZON=190;
 function computeCuts(){
   _cuts={};bust();
   if(!state.cash||!state.cash.updated)return;
   var bal=workingBalance();
   for(var pass=0;pass<8;pass++){
-    var fc=forecast(bal,HORIZON),idx=[],changed=false;
+    var fc=forecast(bal,CUT_HORIZON),idx=[],changed=false;
     fc.forEach(function(x,i){if(x.date.getDate()===EXTRA_DAY)idx.push(i);});
     for(var j=0;j<idx.length&&!changed;j++){
       var a=idx[j],b=j+1<idx.length?idx[j+1]:fc.length,lo=Infinity;
       for(var i=a;i<b;i++)lo=Math.min(lo,fc[i].bal);
-      var d=fc[a].date,k=d.getFullYear()*12+d.getMonth(),have=extraFor(d);
+      var d=fc[a].date,k=d.getFullYear()*12+d.getMonth(),
+          have=-fc[a].items.filter(function(it){return /^EXTRA/.test(it.name);}).reduce(function(s2,it){return s2+it.amt;},0);
       if(lo<EXTRA_FLOOR-0.5&&have>0){
         _cuts[k]=(_cuts[k]||0)+Math.min(have,Math.ceil((EXTRA_FLOOR-lo)/10)*10);changed=true;}
     }
@@ -480,7 +484,13 @@ function walk(end){
       if(CHARGED_TO[x.name]){var cc=A.filter(function(y){return y.name===CHARGED_TO[x.name];})[0];if(cc){cc.bal+=pay;cc.moved=true;}}
       if(x.bal<0.5)x.bal=0;});
     if(dom===EXTRA_DAY){
-      var pool=extraFor(d);
+      /* Dec 2026: the plan's pool is BASE_MIN + extra, so any minimum that is no longer
+         drafting (paid off, ended, or smaller than its minimum) rolls into this extra,
+         exactly as simulate() assumes. Cuts for cash come off the whole amount. */
+      var drafted=0;A.forEach(function(x){if(x.noplan||CHARGED_TO[x.name])return;
+        var sb=M.start[x.name]||0;if(sb>0&&d>x.from)drafted+=Math.min(x.min,sb);});
+      var rolled=Math.max(0,BASE_MIN-drafted);
+      var pool=Math.max(0,plannedExtra(d)+rolled-cutFor(d));
       var live=A.filter(function(x){return !x.noplan&&x.bal>0&&d>x.from;})
         .map(function(x){return {ref:x,name:x.name,current:x.bal,apr:x.apr,kind:x.kind,limit:x.limit};})
         .sort(rank);
@@ -501,7 +511,7 @@ function estimates(){
 var _proj=null;
 function projection(){
   if(_proj)return _proj;
-  var end=new Date();end.setHours(0,0,0,0);end.setDate(end.getDate()+HORIZON+35);
+  var end=new Date();end.setHours(0,0,0,0);end.setDate(end.getDate()+Math.max(HORIZON,CUT_HORIZON)+35);
   _proj=walk(end).months;
   return _proj;
 }
@@ -1847,7 +1857,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T19:45";
+var BUILD="2026-12-04T19:55";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
