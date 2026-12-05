@@ -216,7 +216,7 @@ function disabilityPayOn(d){
 /* 4 Dec 2026 correction: the 7th check is salary + demo only (~$4,600 net); commission
    comes on the 22nd (~$5,550 net on Oct commission). 7th = $5,500 + $300 car allowance,
    ~$4,730 net (worked from the Nov 20 stub: 1% 401k, 22% fed, FICA, ~4.5% UT, $10 soda). Extra set so a normal month leaves ~$17. */
-var EXTRA_BASE=-25, DIS_TO_DEBT=700;
+var EXTRA_BASE=-200, DIS_TO_DEBT=700;
 
 /* Post-9/11 GI Bill housing allowance for the Fall 2026 semester at SLCC.
    $2,000 paid on the 1st, one month behind: Oct, Nov and Dec 2026 only.
@@ -330,9 +330,9 @@ var SEED=[
  ["AMEX GOLD",3069.10,29.99,89.72,6,"CARD",0],["DELTA GOLD",150,29.99,40,15,"CARD",0],
  ["AFFIRM AMZN 6",915.21,30.00,116.41,16,"BNPL",0],["AFFIRM AMZN 7",329.36,30.00,108.41,24,"BNPL",0],
  ["INTERMOUNTAIN",4321.60,0.0,266.21,21,"LOAN",0],
- /* Affirm Discount Tire, $2,105.33 (4 Dec 2026). Terms not given yet: assumed 12 x $175.44
-    at 0%, first payment ~4 Jan 2027. Correct when he has the plan details. */
- ["AFFIRM DISCOUNT TIRE",2105.33,0.0,175.44,4,"BNPL",0],
+ /* Affirm Discount Tire (Scorpion ATR tires): $2,105.33, 0%, 6 x $350.89 AutoPay on the 5th,
+    5 Jan - 5 Jun 2027 (from his Affirm app, 4 Dec 2026). */
+ ["AFFIRM DISCOUNT TIRE",2105.33,0.0,350.89,5,"BNPL",0],
  /* Tax debt. IRS 2025: $530 a month, paid Sep 11, Oct 8, Nov 9 - due the 9th.
     APR 10 = IRS interest plus the failure-to-pay penalty (estimate). Utah: 12-month
     plan, $752 on the 21st (next banking day on a weekend), ends Mar 2027. */
@@ -361,7 +361,7 @@ var CAR_MIN=SEED.filter(function(s){return NOPLAN[s[0]];}).reduce(function(a,s){
 
 var FLOW=[[1,"RENT",-2750],[1,"CAP ONE VENTURE",-25],[1,"AFFIRM AMZN 4",-54],
 [2,"AFFIRM AMZN 5",-71.90],[2,"AFFIRM AMZN 2",-48.63],[2,"BRIGHTWAY",-51.30],
-[4,"UPSTART 1",-318.31],[4,"AFFIRM DISCOUNT TIRE",-175.44],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",4730.34],
+[4,"UPSTART 1",-318.31],[5,"AFFIRM DISCOUNT TIRE",-350.89],[5,"AFFIRM VIRTUAL",-561.60],[6,"AMEX GOLD",-89.72],[7,"PAYCHECK 1",4730.34],
 [7,"SPARROW",-39],[9,"AMEX ADACY",-40],[9,"IRS 2025",-530],[10,"TESLA CONNECTIVITY",-22],[12,"USAA",-25],
 [13,"ENBRIDGE",-11.09],[15,"CAP ONE SAVOR",-25],[15,"CREDIT ONE",-86],[15,"SEEN",-55],[15,"DELTA GOLD",-40],
 [16,"VERIZON",-67.69],[16,"AFFIRM AMZN 6",-116.41],[17,"CONCORA CARD FEES",-10],[17,"KLARNA",-213.34],
@@ -455,7 +455,7 @@ function confirmBal(name){state.acctAt=state.acctAt||{};state.acctAt[name]=ymd(n
    extra clears in October stops getting extra (and stops drafting) after. */
 /* Accounts that start later than BAL_ASOF: no interest or drafts before this date. */
 /* Cybertruck contract: $68,477.37 at 5.9%, 84 x $1,006.88, monthly from 8 Feb 2027. */
-var SEED_FROM={"CYBERTRUCK":"2027-01-09","AMEX GOLD":"2026-12-04","DELTA GOLD":"2026-12-04","AFFIRM AMZN 6":"2026-12-04","AFFIRM AMZN 7":"2026-12-04","INTERMOUNTAIN":"2026-12-04","AFFIRM DISCOUNT TIRE":"2026-12-05"};
+var SEED_FROM={"CYBERTRUCK":"2027-01-09","AMEX GOLD":"2026-12-04","DELTA GOLD":"2026-12-04","AFFIRM AMZN 6":"2026-12-04","AFFIRM AMZN 7":"2026-12-04","INTERMOUNTAIN":"2026-12-04","AFFIRM DISCOUNT TIRE":"2026-12-06"};
 function walk(end){
   var at=state.acctAt||{};
   var A=SEED.map(function(s){var f=parseYmd(at[s[0]]||SEED_FROM[s[0]]);
@@ -1847,7 +1847,7 @@ document.addEventListener("change",function(e){
    long time. Every minute, and whenever the app comes back to the front, it
    fetches the live page fresh; if the BUILD stamp there is different, it
    reloads itself onto the new version. Change BUILD on every deploy. */
-var BUILD="2026-12-04T19:35";
+var BUILD="2026-12-04T19:45";
 function checkBuild(){
   if(location.protocol!=="https:")return;
   fetch(location.pathname+"?build="+Date.now(),{cache:"no-store"})
